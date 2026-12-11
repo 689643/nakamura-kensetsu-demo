@@ -14,7 +14,8 @@
 - Tailwind CSS v4
 - フォント
   - Archivo（欧文）：`src/app/fonts/` に同梱し `next/font/local` で配信（SIL Open Font License）
-  - Zen Kaku Gothic New（和文）：Google Fonts から初回描画後に読み込み（描画をブロックしない・ビルド時にネットワーク不要）
+  - Zen Kaku Gothic New（和文・見出しのみ）：Google Fonts から初回描画後に読み込み（描画をブロックしない・ビルド時にネットワーク不要）
+  - 本文（和文）：システムフォント（ヒラギノ角ゴ／游ゴシック／Noto Sans JP など）
 
 ## セットアップ
 

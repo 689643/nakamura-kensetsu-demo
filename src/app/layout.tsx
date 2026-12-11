@@ -17,7 +17,8 @@ const archivo = localFont({
 
 // 和文フォント（Zen Kaku Gothic New）は日本語サブセットが数百ファイルに分かれており、
 // next/font ではビルド時に全ファイルの取得が必要で失敗しやすいため、Google Fonts から実行時に読み込む。
-// 描画をブロックしないよう初回描画後に読み込み（DeferredStylesheet）、ウェイトは 400/700 のみに絞る。
+// 描画をブロックしないよう初回描画後に読み込み（DeferredStylesheet）、ウェイトは 400/700 のみ。
+// 適用は見出し（h1–h4）のみ。本文はシステムフォントで、読み込むフォントファイルを見出しの文字分に抑える。
 const ZEN_FONT_CSS =
   "https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap";
 
