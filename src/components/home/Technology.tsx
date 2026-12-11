@@ -61,7 +61,7 @@ export function Technology() {
           {pillars.map((p) => (
             <li key={p.no} data-reveal className="reveal group border-t border-ink/20 py-12 first:border-t-ink lg:py-16">
               <div className="flex items-start gap-5 sm:gap-8">
-                <span className="font-display shrink-0 whitespace-nowrap text-[clamp(2.8rem,7vw,6rem)] font-black text-ink/10 transition-colors duration-500 group-hover:text-accent">
+                <span aria-hidden="true" className="font-display shrink-0 whitespace-nowrap text-[clamp(2.8rem,7vw,6rem)] font-black text-ink/10 transition-colors duration-500 group-hover:text-accent">
                   {p.no}
                 </span>
                 <div className="pt-2">

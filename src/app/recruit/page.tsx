@@ -7,6 +7,7 @@ import { ArrowLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "採用情報",
+  alternates: { canonical: "/recruit" },
   description: "中村建設の採用情報。代表メッセージ、社員紹介、働く環境、募集要項をご紹介します（架空企業のデモサイト）。",
 };
 

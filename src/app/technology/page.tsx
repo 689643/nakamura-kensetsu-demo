@@ -4,6 +4,7 @@ import { Chapter, SubPage } from "@/components/ui/SubPage";
 
 export const metadata: Metadata = {
   title: "技術・品質",
+  alternates: { canonical: "/technology" },
   description: "中村建設の技術力、品質管理、安全管理、技術開発、DXへの取り組みをご紹介します（架空企業のデモサイト）。",
 };
 

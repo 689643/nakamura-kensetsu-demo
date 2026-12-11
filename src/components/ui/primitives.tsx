@@ -63,7 +63,7 @@ export function ArrowLink({
   accent?: boolean;
 }) {
   const color = accent
-    ? "bg-accent text-white border-accent hover:bg-transparent hover:text-accent"
+    ? "bg-accent text-ink border-accent hover:bg-transparent hover:text-accent"
     : tone === "light"
       ? "border-white/40 text-white hover:bg-white hover:text-ink"
       : "border-ink/25 text-ink hover:bg-ink hover:text-white";

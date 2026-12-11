@@ -11,7 +11,7 @@
   --color-ink: #0b0b0c;
   --color-navy: #0a1b30;
   --color-navy-deep: #06111f;
-  --color-stone: #8a8f96;
+  --color-stone: #676c73; /* 白・mist 背景で 4.5:1 以上を確保 */
   --color-line: #dcdcd8;
   --color-accent: #ff5a1f;
 
@@ -161,6 +161,40 @@
   animation: marquee 40s linear infinite;
 }
 
+/*
+ * ファーストビュー（.intro）は JS を待たずに読み込み直後から CSS アニメーションで表示する。
+ * IntersectionObserver を待つと低速端末で表示（LCP）が大きく遅れるため。
+ */
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+.intro .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: intro-fade 1s var(--ease-out-expo) var(--delay, 0ms) both;
+}
+.intro .rise > span {
+  transform: none;
+  transition: none;
+  animation: intro-rise 1.3s var(--ease-out-expo) var(--delay, 0ms) both;
+}
+
 /* 動きを減らす設定を尊重 */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -175,7 +209,9 @@
   }
   .hero-drift,
   .scroll-line,
-  .marquee {
+  .marquee,
+  .intro .reveal,
+  .intro .rise > span {
     animation: none !important;
   }
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { absoluteUrl } from "@/lib/site";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { RevealObserver } from "./RevealObserver";
@@ -35,14 +36,14 @@ export function SubPage({
       "@type": "ListItem",
       position: i + 1,
       name: c.label,
-      ...(c.href ? { item: `http://localhost:3000${c.href}` } : {}),
+      ...(c.href ? { item: absoluteUrl(c.href) } : {}),
     })),
   };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="relative overflow-hidden bg-navy-deep text-white">
+      <section className="intro relative overflow-hidden bg-navy-deep text-white">
         {image && (
           <div className="absolute inset-0">
             <Image src={image} alt="" fill priority sizes="100vw" className="hero-drift object-cover opacity-45" />

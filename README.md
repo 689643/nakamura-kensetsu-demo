@@ -14,7 +14,7 @@
 - Tailwind CSS v4
 - フォント
   - Archivo（欧文）：`src/app/fonts/` に同梱し `next/font/local` で配信（SIL Open Font License）
-  - Zen Kaku Gothic New（和文）：Google Fonts から実行時に読み込み（ビルド時にネットワーク不要）
+  - Zen Kaku Gothic New（和文）：Google Fonts から初回描画後に読み込み（描画をブロックしない・ビルド時にネットワーク不要）
 
 ## セットアップ
 
@@ -27,6 +27,13 @@ npm run build   # 本番ビルド
 npm run start   # 本番サーバー
 npm run lint    # ESLint
 ```
+
+## 環境変数（任意）
+
+| 変数 | 内容 |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | 公開 URL（canonical・OGP・サイトマップに使用）。未設定時は Vercel の本番ドメイン、なければ `http://localhost:3000` |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | `true` で検索エンジンへの登録を許可。**DEMO のため既定は拒否**（noindex・robots.txt で全拒否） |
 
 ## ページ構成
 
@@ -59,6 +66,12 @@ public/
 
 コンテンツは `src/data/*.ts` に集約しているため、ヘッドレス CMS（microCMS、Contentful など）へ移行する際は
 このデータ取得部分を差し替えるだけで済む構成です。
+
+## 動画素材
+
+`public/movies/nakamura-reel.mp4`（縦型 1080×1920・15秒・音声なし）をトップページの Brand Message に配置しています。
+画面内に入ったときだけ読み込み・ループ再生し、一時停止ボタンを備え、「視差効果を減らす」設定の環境では自動再生しません。
+元データは `movies/NAKAMURA_reel_15s.mp4` です。
 
 ## 写真素材
 

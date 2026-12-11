@@ -7,6 +7,7 @@ import { ArrowLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "事業紹介",
+  alternates: { canonical: "/business" },
   description: "中村建設の建築事業・土木事業・施工管理・リニューアル事業をご紹介します（架空企業のデモサイト）。",
 };
 
@@ -28,7 +29,7 @@ function RelatedProjects({ category }: { category: ProjectCategory }) {
                 className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105"
               />
             </div>
-            <p className="eyebrow mt-4 text-stone">{categoryLabel[p.category].en}</p>
+            <p className="eyebrow mt-4 opacity-70">{categoryLabel[p.category].en}</p>
             <p className="mt-2 font-bold tracking-[0.06em] group-hover:text-accent">{p.name}</p>
           </Link>
         </li>
@@ -125,7 +126,7 @@ export default function BusinessPage() {
         <ol className="mt-14 grid grid-cols-2 gap-px bg-ink/15 sm:grid-cols-3 lg:grid-cols-6">
           {flow.map((f, i) => (
             <li key={f} data-reveal className="reveal bg-mist p-6" style={{ "--delay": `${i * 70}ms` } as React.CSSProperties}>
-              <span className="font-display text-4xl font-black text-ink/15">{String(i + 1).padStart(2, "0")}</span>
+              <span aria-hidden="true" className="font-display text-4xl font-black text-ink/15">{String(i + 1).padStart(2, "0")}</span>
               <p className="mt-6 font-bold tracking-[0.08em]">{f}</p>
             </li>
           ))}

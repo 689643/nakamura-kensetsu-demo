@@ -29,13 +29,13 @@ export function Contact() {
               key={r.en}
               href={r.href}
               data-reveal
-              className="reveal group relative flex min-h-[200px] flex-col justify-between md:min-h-[260px] border border-white/20 p-8 transition-colors duration-500 hover:border-accent hover:bg-accent lg:p-12"
+              className="reveal group relative flex min-h-[200px] flex-col justify-between md:min-h-[260px] border border-white/20 p-8 transition-colors duration-500 hover:border-accent hover:bg-accent hover:text-ink lg:p-12"
             >
-              <p className="eyebrow text-white/60 group-hover:text-white">{r.en}</p>
+              <p className="eyebrow text-white/60 group-hover:text-ink">{r.en}</p>
               <div className="mt-12 flex items-end justify-between gap-6">
                 <div>
                   <h3 className="text-[clamp(1.3rem,2.2vw,1.9rem)] font-bold tracking-[0.08em]">{r.ja}</h3>
-                  <p className="mt-3 text-sm text-white/70 group-hover:text-white">{r.body}</p>
+                  <p className="mt-3 text-sm text-white/70 group-hover:text-ink">{r.body}</p>
                 </div>
                 <Arrow className="h-4 w-12 shrink-0 transition-transform duration-500 group-hover:translate-x-2" />
               </div>

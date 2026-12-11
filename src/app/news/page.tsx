@@ -5,6 +5,7 @@ import { NewsList } from "@/components/news/NewsList";
 
 export const metadata: Metadata = {
   title: "お知らせ",
+  alternates: { canonical: "/news" },
   description: "中村建設のお知らせ・プレスリリース・新着情報（架空企業のデモサイト・掲載記事はすべて架空です）。",
 };
 

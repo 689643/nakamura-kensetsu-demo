@@ -3,7 +3,7 @@ import { RiseLines } from "@/components/ui/primitives";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative h-[100svh] min-h-[640px] overflow-hidden bg-navy-deep text-white">
+    <section aria-labelledby="hero-title" className="intro relative h-[100svh] min-h-[640px] overflow-hidden bg-navy-deep text-white">
       <div className="absolute inset-0">
         <Image
           src="/images/hero.jpg"
@@ -42,10 +42,10 @@ export function Hero() {
         </h1>
 
         <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <p data-reveal className="reveal max-w-md text-sm leading-loose text-white/75" style={{ "--delay": "900ms" } as React.CSSProperties}>
+          <p data-reveal className="reveal max-w-md text-sm leading-loose text-white/75" style={{ "--delay": "550ms" } as React.CSSProperties}>
             建築と土木。ふたつの技術で、信州から次の時代の都市と暮らしの土台をつくる。
           </p>
-          <a href="#message" className="group hidden items-center gap-4 md:flex" aria-label="次のセクションへスクロール">
+          <a href="#message" className="group hidden items-center gap-4 md:flex" aria-label="Scroll（次のセクションへ）">
             <span className="eyebrow text-white/70 group-hover:text-white">Scroll</span>
             <span className="relative block h-16 w-px overflow-hidden bg-white/20">
               <span className="scroll-line absolute inset-0 bg-white" />

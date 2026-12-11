@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
   title: "お問い合わせ",
+  alternates: { canonical: "/contact" },
   description: "中村建設へのお問い合わせ、工事・事業に関するご相談はこちらから（架空企業のデモサイト・実際には送信されません）。",
 };
 

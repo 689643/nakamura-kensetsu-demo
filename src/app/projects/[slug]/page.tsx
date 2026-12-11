@@ -6,6 +6,7 @@ import { categoryLabel, getProject, projects } from "@/data/projects";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { SpecTable } from "@/components/ui/SubPage";
 import { Arrow, ArrowLink, RiseLines } from "@/components/ui/primitives";
+import { ogBase } from "@/lib/site";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   return {
     title: `${p.name}｜施工実績`,
     description: `${p.summary}（架空の施工実績です）`,
-    openGraph: { images: [p.image] },
+    alternates: { canonical: `/projects/${p.slug}` },
+    openGraph: { ...ogBase, images: [p.image] },
   };
 }
 
@@ -33,7 +35,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
 
   return (
     <>
-      <section className="relative flex min-h-[92svh] items-end overflow-hidden bg-navy-deep text-white">
+      <section className="intro relative flex min-h-[92svh] items-end overflow-hidden bg-navy-deep text-white">
         <Image src={p.image} alt={p.alt} fill priority sizes="100vw" className="hero-drift object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/30 to-navy-deep/40" />
         <div className="container-x relative pb-14 pt-40 lg:pb-20">

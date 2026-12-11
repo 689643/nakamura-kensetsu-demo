@@ -1,10 +1,14 @@
-import Image from "next/image";
+import { BrandReel } from "@/components/home/BrandReel";
 import { company, stats } from "@/data/company";
 import { ArrowLink, Contours, RiseLines, SectionLabel } from "@/components/ui/primitives";
 
 export function BrandMessage() {
   return (
-    <section id="message" aria-labelledby="message-title" className="relative overflow-hidden bg-paper py-[clamp(6rem,14vw,13rem)]">
+    <section
+      id="message"
+      aria-labelledby="message-title"
+      className="relative overflow-hidden bg-paper py-[clamp(6rem,14vw,13rem)]"
+    >
       <Contours className="pointer-events-none absolute -right-[20vw] -top-[10vw] h-[80vw] w-[80vw] text-ink/[0.06] lg:h-[60vw] lg:w-[60vw]" />
 
       <div className="container-x relative">
@@ -31,35 +35,34 @@ export function BrandMessage() {
           </div>
         </div>
 
-        {/* 写真と数字の重なり */}
-        <div className="mt-[clamp(5rem,10vw,9rem)] grid items-end gap-10 lg:grid-cols-12">
-          <figure data-reveal className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/10] lg:col-span-6 lg:aspect-[4/5]">
-            <Image
-              src="/images/message.jpg"
-              alt="陰影の美しい建築ファサードのディテール（イメージ）"
-              fill
-              sizes="(min-width:1024px) 50vw, 100vw"
-              className="zoom-media object-cover"
-            />
-          </figure>
+        {/* ブランドムービーと数字 */}
+        <div className="mt-[clamp(5rem,10vw,9rem)] grid items-end gap-14 md:grid-cols-12 md:gap-8">
+          <div
+            data-reveal
+            className="reveal mx-auto w-full max-w-[400px] md:col-span-5 md:max-w-none lg:col-span-4 lg:col-start-2"
+          >
+            <BrandReel />
+          </div>
 
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-12 lg:col-span-6 lg:-ml-[8vw] lg:bg-paper lg:p-12 lg:pl-[calc(8vw+3rem)]">
-            {stats.map((s, i) => (
-              <div
-                key={s.label}
-                data-reveal
-                className="reveal border-t border-ink pt-5"
-                style={{ "--delay": `${i * 90}ms` } as React.CSSProperties}
-              >
-                <dt className="text-xs text-stone">{s.label}</dt>
-                <dd className="mt-3 flex items-baseline gap-1">
-                  <span className="font-display text-[clamp(3.2rem,7vw,6.5rem)] font-extrabold">{s.value}</span>
-                  <span className="whitespace-nowrap text-sm font-medium">{s.unit}</span>
-                </dd>
-              </div>
-            ))}
-            <p className="col-span-2 text-[0.7rem] text-stone">※ 数値はすべてデモ用の架空データです。</p>
-          </dl>
+          <div className="md:col-span-7 lg:col-span-6 lg:col-start-7 lg:pb-10">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-12">
+              {stats.map((s, i) => (
+                <div
+                  key={s.label}
+                  data-reveal
+                  className="reveal border-t border-ink pt-5"
+                  style={{ "--delay": `${i * 90}ms` } as React.CSSProperties}
+                >
+                  <dt className="text-xs text-stone">{s.label}</dt>
+                  <dd className="mt-3 flex items-baseline gap-1">
+                    <span className="font-display text-[clamp(3.2rem,7vw,6.5rem)] font-extrabold">{s.value}</span>
+                    <span className="whitespace-nowrap text-sm font-medium">{s.unit}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-12 text-[0.7rem] text-stone">※ 数値はすべてデモ用の架空データです。</p>
+          </div>
         </div>
       </div>
     </section>

@@ -38,8 +38,11 @@ export function Projects() {
             const l = layout[i % layout.length];
             const cat = categoryLabel[p.category];
             return (
-              <li key={p.slug} className={`${l.col} ${l.offset}`}>
-                <Link href={`/projects/${p.slug}`} className="group block" aria-label={`${p.name}（${cat.ja}）`}>
+              <li
+                key={p.slug}
+                className={`group relative has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-accent ${l.col} ${l.offset}`}
+              >
+                <div>
                   <div data-reveal className={`relative overflow-hidden bg-mist ${l.aspect}`}>
                     <Image
                       src={p.image}
@@ -62,9 +65,16 @@ export function Projects() {
                         {cat.en} ／ {cat.ja}
                       </p>
                       <h3 className="mt-3 text-lg font-bold leading-snug tracking-[0.06em] transition-colors group-hover:text-accent">
-                        {p.name}
+                        <Link
+                          href={`/projects/${p.slug}`}
+                          className="after:absolute after:inset-0 focus-visible:outline-none"
+                        >
+                          {p.name}
+                        </Link>
                       </h3>
-                      <p className="font-display mt-1 text-[0.7rem] font-semibold tracking-[0.12em] text-stone">{p.nameEn}</p>
+                      <p className="font-display mt-1 text-[0.7rem] font-semibold tracking-[0.12em] text-stone">
+                        {p.nameEn}
+                      </p>
                     </div>
                     <dl className="flex shrink-0 items-baseline gap-4 text-xs leading-relaxed text-ink/70 lg:block lg:text-right">
                       <dt className="sr-only">所在地</dt>
@@ -73,12 +83,14 @@ export function Projects() {
                       <dd className="font-display text-sm font-bold text-ink lg:mt-1">{p.completed}</dd>
                     </dl>
                   </div>
-                </Link>
+                </div>
               </li>
             );
           })}
         </ul>
-        <p className="mt-16 text-[0.7rem] text-stone">※ 掲載している施工実績はすべて架空のものです。写真はイメージです。</p>
+        <p className="mt-16 text-[0.7rem] text-stone">
+          ※ 掲載している施工実績はすべて架空のものです。写真はイメージです。
+        </p>
       </div>
     </section>
   );

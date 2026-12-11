@@ -49,8 +49,9 @@ export function Header() {
       }`}
     >
       <div className="container-x flex h-[72px] items-center justify-between lg:h-[88px]">
-        <Link href="/" aria-label="中村建設 トップページ" className="relative z-10">
+        <Link href="/" className="relative z-10">
           <Logo />
+          <span className="sr-only">トップページ</span>
         </Link>
 
         <nav aria-label="グローバルナビゲーション" className="hidden xl:block">
@@ -70,7 +71,7 @@ export function Header() {
             <li>
               <Link
                 href={contactNav.href}
-                className="ml-2 inline-flex items-center bg-accent px-6 py-3 font-display text-[0.8rem] font-semibold tracking-[0.14em] text-white transition-colors hover:bg-navy"
+                className="ml-2 inline-flex items-center bg-accent px-6 py-3 font-display text-[0.8rem] font-semibold tracking-[0.14em] text-ink transition-colors hover:bg-navy hover:text-white"
               >
                 {contactNav.label}
               </Link>

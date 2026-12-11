@@ -5,6 +5,7 @@ import { ProjectGrid } from "@/components/projects/ProjectGrid";
 
 export const metadata: Metadata = {
   title: "施工実績",
+  alternates: { canonical: "/projects" },
   description: "中村建設の建築・土木の施工実績をご紹介します（架空企業のデモサイト・掲載実績はすべて架空です）。",
 };
 

@@ -27,7 +27,11 @@ const businesses = [
 
 export function Business() {
   return (
-    <section id="business" aria-labelledby="business-title" className="relative bg-navy py-[clamp(6rem,12vw,11rem)] text-white">
+    <section
+      id="business"
+      aria-labelledby="business-title"
+      className="relative bg-navy py-[clamp(6rem,12vw,11rem)] text-white"
+    >
       <div className="container-x">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -49,8 +53,11 @@ export function Business() {
 
         <div className="mt-20 grid gap-16 md:grid-cols-2 md:gap-6">
           {businesses.map((b, i) => (
-            <article key={b.no} className={i === 1 ? "md:mt-24 lg:mt-40" : ""}>
-              <Link href={b.href} className="group block" aria-label={`${b.ja}について詳しく見る`}>
+            <article
+              key={b.no}
+              className={`group relative has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-accent ${i === 1 ? "md:mt-24 lg:mt-40" : ""}`}
+            >
+              <div>
                 <div data-reveal className="relative aspect-[4/5] overflow-hidden">
                   <Image
                     src={b.image}
@@ -74,7 +81,11 @@ export function Business() {
                 </div>
 
                 <div className="mt-8 grid gap-6 sm:grid-cols-[auto_1fr] sm:gap-10">
-                  <p className="text-lg font-bold tracking-[0.12em]">{b.ja}</p>
+                  <p className="text-lg font-bold tracking-[0.12em]">
+                    <Link href={b.href} className="after:absolute after:inset-0 focus-visible:outline-none">
+                      {b.ja}
+                    </Link>
+                  </p>
                   <div>
                     <p className="text-sm leading-loose text-white/75">{b.lead}</p>
                     <ul className="mt-6 flex flex-wrap gap-2">
@@ -84,13 +95,16 @@ export function Business() {
                         </li>
                       ))}
                     </ul>
-                    <span className="mt-8 inline-flex items-center gap-4 text-sm font-medium tracking-wider">
+                    <span
+                      aria-hidden="true"
+                      className="mt-8 inline-flex items-center gap-4 text-sm font-medium tracking-wider"
+                    >
                       詳しく見る
                       <Arrow className="transition-transform duration-500 group-hover:translate-x-1.5" />
                     </span>
                   </div>
                 </div>
-              </Link>
+              </div>
             </article>
           ))}
         </div>
@@ -98,8 +112,16 @@ export function Business() {
         {/* その他の事業 */}
         <div className="mt-28 grid border-t border-white/15 sm:grid-cols-2">
           {[
-            { en: "Construction Management", ja: "施工・管理", body: "工程・品質・コストを一元管理し、プロジェクトを確実に完成へ導きます。" },
-            { en: "Renewal", ja: "リニューアル事業", body: "耐震改修や用途変更で、既存の建物に新しい価値と寿命を与えます。" },
+            {
+              en: "Construction Management",
+              ja: "施工・管理",
+              body: "工程・品質・コストを一元管理し、プロジェクトを確実に完成へ導きます。",
+            },
+            {
+              en: "Renewal",
+              ja: "リニューアル事業",
+              body: "耐震改修や用途変更で、既存の建物に新しい価値と寿命を与えます。",
+            },
           ].map((s, i) => (
             <div
               key={s.en}

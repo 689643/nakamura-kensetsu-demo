@@ -173,7 +173,7 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="group inline-flex w-full items-center justify-center gap-6 bg-accent px-10 py-5 text-sm font-bold tracking-[0.16em] text-white transition-colors hover:bg-navy sm:w-auto"
+        className="group inline-flex w-full items-center justify-center gap-6 bg-accent px-10 py-5 text-sm font-bold tracking-[0.16em] text-ink transition-colors hover:bg-navy hover:text-white sm:w-auto"
       >
         入力内容を送信する（DEMO）
         <Arrow className="transition-transform duration-500 group-hover:translate-x-1.5" />
@@ -183,7 +183,7 @@ export function ContactForm() {
 }
 
 function Required() {
-  return <span className="ml-1 bg-accent px-1.5 py-0.5 text-[0.65rem] font-bold text-white">必須</span>;
+  return <span className="ml-1 bg-accent px-1.5 py-0.5 text-[0.65rem] font-bold text-ink">必須</span>;
 }
 
 const inputClass =

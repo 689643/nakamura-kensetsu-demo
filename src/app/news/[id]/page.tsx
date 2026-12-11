@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, getNews, news } from "@/data/news";
 import { ArrowLink } from "@/components/ui/primitives";
+import { ogBase } from "@/lib/site";
 
 export function generateStaticParams() {
   return news.map((n) => ({ id: n.id }));
@@ -12,7 +13,12 @@ export async function generateMetadata({ params }: PageProps<"/news/[id]">): Pro
   const { id } = await params;
   const n = getNews(id);
   if (!n) return {};
-  return { title: `${n.title}｜お知らせ`, description: n.body[0] };
+  return {
+    title: `${n.title}｜お知らせ`,
+    description: n.body[0],
+    alternates: { canonical: `/news/${n.id}` },
+    openGraph: { ...ogBase, type: "article", publishedTime: n.date },
+  };
 }
 
 export default async function NewsDetailPage({ params }: PageProps<"/news/[id]">) {

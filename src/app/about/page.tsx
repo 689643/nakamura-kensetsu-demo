@@ -6,6 +6,7 @@ import { Contours, Ja } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "企業情報",
+  alternates: { canonical: "/about" },
   description: "中村建設の企業理念、代表メッセージ、会社概要、沿革、経営方針をご紹介します（架空企業のデモサイト）。",
 };
 
@@ -122,7 +123,7 @@ export default function AboutPage() {
           <ul className="grid gap-px bg-line sm:grid-cols-2 lg:col-span-8 lg:col-start-5">
             {policies.map((p) => (
               <li key={p.no} data-reveal className="reveal bg-paper p-8 lg:p-10">
-                <span className="font-display text-5xl font-black text-ink/10">{p.no}</span>
+                <span aria-hidden="true" className="font-display text-5xl font-black text-ink/10">{p.no}</span>
                 <h3 className="mt-6 text-xl font-bold tracking-[0.08em]">{p.title}</h3>
                 <p className="mt-4 text-sm leading-[2.1] text-ink/75">{p.body}</p>
               </li>

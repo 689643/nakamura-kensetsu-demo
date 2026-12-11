@@ -4,6 +4,7 @@ import { Chapter, SubPage } from "@/components/ui/SubPage";
 
 export const metadata: Metadata = {
   title: "サステナビリティ",
+  alternates: { canonical: "/sustainability" },
   description: "中村建設の環境への取り組み、地域社会への貢献、持続可能な建設についてご紹介します（架空企業のデモサイト）。",
 };
 
