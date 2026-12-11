@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NAKAMURA CONSTRUCTION — DESIGN SYSTEM (DEMO)
+   Base: White / Black / Deep Navy   Accent: Vivid Orange (導線のみ)
+   ============================================================ */
+
+@theme {
+  --color-paper: #ffffff;
+  --color-mist: #f3f3f1;
+  --color-ink: #0b0b0c;
+  --color-navy: #0a1b30;
+  --color-navy-deep: #06111f;
+  --color-stone: #8a8f96;
+  --color-line: #dcdcd8;
+  --color-accent: #ff5a1f;
+
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "palt";
+    letter-spacing: 0.02em;
+    line-height: 1.9;
+  }
+  /* 日本語を文節単位で改行（対応ブラウザのみ。非対応環境では通常の改行） */
+  :lang(ja) :is(h1, h2, h3, h4, p, dd, li) {
+    word-break: auto-phrase;
+    /* 狭い画面で文節が収まらない場合の最終手段（はみ出し防止） */
+    overflow-wrap: anywhere;
+  }
+  :is(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* --- Typography helpers --- */
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 0.86;
+  font-feature-settings: normal;
+}
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+  max-width: 1680px;
+}
+
+/* --- Reveal animations (IntersectionObserver で [data-inview] を付与) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 1s var(--ease-out-expo),
+    transform 1.2s var(--ease-out-expo);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal[data-inview] {
+  opacity: 1;
+  transform: none;
+}
+
+/* 文字をマスクの下からせり上げる */
+.rise {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.rise > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 1.3s var(--ease-out-expo);
+  transition-delay: var(--delay, 0ms);
+}
+[data-inview] .rise > span,
+.rise[data-inview] > span {
+  transform: none;
+}
+
+/* 画像の緩やかな拡大 */
+.zoom-media {
+  transform: scale(1.12);
+  transition: transform 2.4s var(--ease-out-expo);
+}
+[data-inview] .zoom-media,
+.zoom-media[data-inview] {
+  transform: scale(1);
+}
+
+/* Hero: ゆっくり寄っていく背景 */
+@keyframes hero-drift {
+  from {
+    transform: scale(1.18);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+.hero-drift {
+  animation: hero-drift 14s var(--ease-out-expo) forwards;
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-line {
+  animation: scroll-line 2.4s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* 動きを減らす設定を尊重 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .rise > span,
+  .zoom-media {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero-drift,
+  .scroll-line,
+  .marquee {
+    animation: none !important;
+  }
+}
+
+/* JS無効時もコンテンツを表示 */
+.no-js .reveal,
+.no-js .rise > span,
+.no-js .zoom-media {
+  opacity: 1;
+  transform: none;
+}
