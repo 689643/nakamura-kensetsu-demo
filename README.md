@@ -27,6 +27,7 @@ npm run dev     # 開発サーバー http://localhost:3000
 npm run build   # 本番ビルド
 npm run start   # 本番サーバー
 npm run lint    # ESLint
+npm run typecheck  # 型チェック（ルートの型を生成してから tsc を実行）
 ```
 
 ## 環境変数（任意）
